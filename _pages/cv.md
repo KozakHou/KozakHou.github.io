@@ -107,7 +107,7 @@ nav_order: 7
     <div class="ed-cv-section" id="honors">HONORS / AWARDS / CERTIFICATES</div>
     <div class="ed-cv-row award">
       <div class="ed-cv-date">2026</div>
-      <div class="ed-cv-single">Contributor, Google DeepMind Fusion Surrogates (PR#44) — QLKNN batch dimension alignment</div>
+      <div class="ed-cv-single">Google DeepMind Fusion Surrogates (PR#44) — fixing multidimensional batch inference in the QLKNN turbulent transport model, improving API consistency and supporting scalable integrated plasma modelling.</div>
     </div>
     <div class="ed-cv-row award">
       <div class="ed-cv-date">2025</div>
