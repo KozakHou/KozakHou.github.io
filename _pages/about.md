@@ -48,7 +48,10 @@ nav_order: 1
       <img src="{{ '/assets/img/rf-wave-still.webp' | relative_url }}" alt="" width="900" height="680" loading="lazy">
       <canvas aria-hidden="true"></canvas>
       <figure class="wave-lab-photo">
-        <img src="{{ '/assets/img/tokamak-lab.webp' | relative_url }}" alt="Kozak Hou holding a wrench beside the tokamak" width="1280" height="1025" loading="lazy" decoding="async">
+        <picture>
+          <source media="(hover: none) and (pointer: coarse), (max-width: 700px)" srcset="{{ '/assets/img/tokamak-lab-mobile.webp' | relative_url }}" width="768" height="1024">
+          <img src="{{ '/assets/img/tokamak-lab.webp' | relative_url }}" alt="Kozak Hou working beside the tokamak" width="1280" height="1025" loading="lazy" decoding="async">
+        </picture>
         <figcaption>At the tokamak</figcaption>
       </figure>
     </div>
