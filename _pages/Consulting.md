@@ -17,7 +17,7 @@ nav_order: 2
     <div class="consulting-intro-copy">
       <p class="personal-lede">I help engineering teams decide whether scientific machine learning can make a simulator fast enough—and build a validated prototype when it can.</p>
       <p>My work covers neural operators, physics-informed methods, surrogate modeling, GPU optimisation, and high-performance computing for CFD, plasma, electromagnetic, heat-transfer, and multiphysics problems.</p>
-      <a class="personal-text-link" href="mailto:kozak20010716@gmail.com">Tell me about your simulation <span aria-hidden="true">↗</span></a>
+      <a class="personal-text-link" href="mailto:{{ site.email }}">Tell me about your simulation <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -106,7 +106,7 @@ nav_order: 2
       <p>Tell me what runs slowly and what a useful result would look like. I’ll reply with an honest first read.</p>
     </div>
     <div class="personal-signoff-links">
-      <a href="mailto:kozak20010716@gmail.com">kozak20010716@gmail.com <span aria-hidden="true">↗</span></a>
+      <a href="mailto:{{ site.email }}">{{ site.email }} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </div>

@@ -8,7 +8,7 @@ if (portrait) {
 
   const showBack = (visible) => {
     portrait.setAttribute("aria-pressed", String(visible));
-    caption.textContent = visible ? "UTokyo, Japan, 2026" : frontCaption;
+    caption.textContent = visible ? "Florence, Italy, 2025" : frontCaption;
   };
 
   const enableFlip = () => {

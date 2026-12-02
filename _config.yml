@@ -6,7 +6,7 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: PoHan
 middle_name: (Kozak)
 last_name: Hou
-email: kozak20010716@gmail.com
+email: kozakhou@g.ecc.u-tokyo.ac.jp
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   PoHan (Kozak) Hou is a PhD student in Nuclear Fusion Research at the University of Tokyo (UTokyo)
   working on Reg-PINNs, PINNs, neural operators, scientific computing, scientific machine learning,
@@ -153,7 +153,7 @@ person:
     - Geometry-Embedded Fourier Neural Operator
 
 contact_note: >
-  Contact: kozak20010716@gmail.com
+  Contact: kozakhou@g.ecc.u-tokyo.ac.jp
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification

@@ -23,18 +23,18 @@ nav_order: 1
       <nav class="personal-inline-links" aria-label="Profile links">
         <a class="personal-primary-link" href="{{ '/projects/' | relative_url }}">Explore research</a>
         <a href="{{ '/CV/' | relative_url }}">View CV</a>
-        <a href="mailto:kozak20010716@gmail.com">Email</a>
+        <a href="mailto:{{ site.email }}">Email</a>
       </nav>
     </div>
 
     <figure class="personal-portrait">
       <button class="portrait-flip" data-portrait-flip type="button" aria-label="Alternate portrait" aria-describedby="portrait-caption" aria-pressed="false" disabled>
         <span class="portrait-faces">
-          <img class="portrait-front" src="{{ '/assets/img/selfie.webp' | relative_url }}" width="768" height="1024" fetchpriority="high" decoding="async" alt="Kozak Hou outdoors, with Florence in the background">
-          <img class="portrait-back" src="{{ '/assets/img/hou-portrait.webp' | relative_url }}" width="768" height="1024" loading="lazy" decoding="async" alt="Kozak Hou in a navy jacket in front of an arched entrance">
+          <img class="portrait-front" src="{{ '/assets/img/hou-portrait.webp' | relative_url }}" width="768" height="1024" fetchpriority="high" decoding="async" alt="Kozak Hou in a navy jacket in front of an arched entrance at the University of Tokyo">
+          <img class="portrait-back" src="{{ '/assets/img/selfie.webp' | relative_url }}" width="768" height="1024" loading="lazy" decoding="async" alt="Kozak Hou outdoors, with Florence in the background">
         </span>
       </button>
-      <figcaption id="portrait-caption">Florence, Italy, 2025</figcaption>
+      <figcaption id="portrait-caption">UTokyo, Japan, 2026</figcaption>
     </figure>
   </section>
 
