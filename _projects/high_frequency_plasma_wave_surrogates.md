@@ -2,30 +2,28 @@
 layout: editorial
 ed_active: research
 ed_article: true
-title: High-Frequency Plasma Wave Surrogates
-description: Ongoing neural-operator research on surrogate modeling of high-frequency RF wave propagation in tokamak plasmas, with an emphasis on highly oscillatory complex fields and phase accuracy.
-keywords: High-Frequency Plasma Waves, Neural Operator, Complex Fields, Phase Learning, Tokamak, Plasma, Nuclear Fusion, Scientific Computing, Scientific Machine Learning
-og_image: /assets/img/teaser4mcno.png
-img: assets/img/teaser4mcno.png
+title: "All ORders Spectral Algorithm (AORSA) – Fokker–Planck Coupling"
+description: Full-wave modeling for radio-frequency heating and current drive in tokamak plasmas.
+keywords: AORSA, Fokker–Planck, Full-Wave Modeling, RF Heating, Current Drive, Tokamak, Fusion
+og_image: /assets/img/aorsa-field.webp
+img: assets/img/aorsa-field.webp
 permalink: /projects/high-frequency-plasma-wave-surrogates/
 importance: 1
 ---
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/teaser4mcno.png" title="TST-2 Tokamak" class="img-fluid rounded z-depth-1" %}
-    </div>
+# {{ page.title }}
+
+<div class="aorsa-overview">
+  <div>
+    <p>Radio-frequency waves can heat a fusion plasma and drive part of the current that helps confine it. AORSA calculates the electromagnetic field across the device, resolving interference and mode conversion that can be difficult to capture by following rays alone.</p>
+    <p>A Fokker–Planck solver models how wave heating and collisions change the particle velocity distribution. That distribution, in turn, affects how the plasma absorbs RF power. Coupling the two calculations helps predict where the power goes and which particles absorb it.</p>
+    <p class="aorsa-references">
+      <a href="https://github.com/ORNL-Fusion/aorsa">ORNL’s AORSA code</a>
+      <a href="https://doi.org/10.1088/0029-5515/46/7/S02">Published AORSA coupling study</a>
+    </p>
+  </div>
+  <figure class="aorsa-field">
+    <img src="{{ '/assets/img/aorsa-field.webp' | relative_url }}" width="455" height="713" alt="Red and blue bands show the real part of an RF electric field component across a TST-2 poloidal cross-section.">
+    <figcaption>One electric field component from a TST-2 wave calculation.</figcaption>
+  </figure>
 </div>
-<div class="caption">
-    Surrogate model for high-frequency RF wave propagation in tokamak plasmas.
-</div>
-
-## Overview
-
-I am investigating neural-operator surrogates for high-frequency RF wave propagation in tokamak plasmas. A central challenge is learning highly oscillatory complex fields: small spatial errors can become large phase errors even when the overall field amplitude appears plausible.
-
-## Research direction
-
-This ongoing work explores physics-aligned representations for improving the fidelity and robustness of surrogate models in regimes that are difficult for direct real-space operator learning. This public page focuses on the research problem and current status; technical details will accompany the publication.
-
-*The method is currently being prepared for publication.*

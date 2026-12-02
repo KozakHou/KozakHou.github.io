@@ -1,26 +1,30 @@
-/*******************************************************************************
- * Personal site layer
- *
- * The underlying editorial theme still handles long-form research and CV
- * content. This layer makes the public-facing pages feel like one person's
- * working site: quieter typography, fewer boxes, more natural reading rhythm.
- ******************************************************************************/
+/* Shared visual language for the academic portfolio. */
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree/figtree-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
 
-$personal-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-$personal-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$personal-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 $personal-width: 1180px;
 $personal-gutter: clamp(22px, 4.5vw, 64px);
 
 :root {
-  --personal-paper: #edf2f3;
-  --personal-paper-deep: #dfe8ea;
-  --personal-ink: #20231f;
-  --personal-body: #44483f;
-  --personal-muted: #5d6865;
-  --personal-line: #cbd8db;
-  --personal-green: #285e50;
-  --personal-green-dark: #18463d;
-  --personal-rust: #a94e2f;
+  --personal-paper: #fbfbfc;
+  --personal-paper-deep: #eff0f2;
+  --personal-ink: #19191c;
+  --personal-body: #46464e;
+  --personal-muted: #565660;
+  --personal-line: #dedee4;
+  --personal-link: #005caf;
+  --personal-link-hover: #003c78;
+  --personal-focus: var(--personal-link);
+  --wave-paper: #0b1017;
+  --wave-ink: #f6f6f8;
+  --wave-muted: #b7c2ce;
+  --wave-link: #9bcfff;
 
   // Long-form pages and the personal layer share one surface and palette.
   --ed-bg: var(--personal-paper);
@@ -28,8 +32,8 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   --ed-body: var(--personal-body);
   --ed-secondary: var(--personal-body);
   --ed-muted: var(--personal-muted);
-  --ed-accent: var(--personal-green);
-  --ed-accent-strong: var(--personal-green-dark);
+  --ed-accent: var(--personal-link);
+  --ed-accent-strong: var(--personal-link-hover);
   --ed-border: var(--personal-line);
   --ed-brand-sub: var(--personal-muted);
 }
@@ -48,7 +52,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   top: 12px;
   left: 12px;
   padding: 12px 18px;
-  background: var(--personal-green-dark);
+  background: var(--personal-link-hover);
   color: var(--personal-paper);
   font-family: $personal-sans;
   transition: none;
@@ -57,7 +61,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   &:focus {
     transform: translateY(0);
     color: var(--personal-paper);
-    outline: 2px solid var(--personal-rust);
+    outline: 2px solid var(--personal-focus);
     outline-offset: 3px;
   }
 }
@@ -66,7 +70,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   min-height: 100vh;
   color: var(--personal-ink);
   background: var(--personal-paper);
-  font-family: $personal-serif;
+  font-family: $personal-sans;
 
   main {
     flex: 1 0 auto;
@@ -79,18 +83,18 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   }
 
   a {
-    color: var(--personal-green);
+    color: var(--personal-link);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
 
     &:hover {
-      color: var(--personal-green-dark);
+      color: var(--personal-link-hover);
     }
   }
 
   ::selection {
     color: var(--personal-ink);
-    background: #e8d7b1;
+    background: #cfebff;
   }
 }
 
@@ -107,20 +111,21 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
 .ed-nav-inner {
   width: min(100%, #{$personal-width});
   margin: 0 auto;
-  padding: 24px $personal-gutter 22px;
+  padding: 10px $personal-gutter;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 40px;
 }
 
 .ed-brand {
   display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-  font-family: $personal-serif;
-  font-size: 21px;
-  line-height: 1.1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-family: $personal-sans;
+  font-size: 18px;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--personal-ink) !important;
   text-decoration: none;
@@ -174,7 +179,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
     }
 
     &.active {
-      color: var(--personal-green-dark) !important;
+      color: var(--personal-link-hover) !important;
       font-weight: 500;
     }
   }
@@ -208,11 +213,11 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   font-family: $personal-sans;
   font-size: 12.5px;
   line-height: 1.4;
-  color: var(--personal-rust);
+  color: var(--personal-focus);
 }
 
 .personal-location {
-  font-family: $personal-serif;
+  font-family: $personal-sans;
   font-size: 16px;
   font-style: italic;
 }
@@ -248,7 +253,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
 }
 
 .personal-intro {
-  padding: clamp(56px, 6.5vw, 88px) 0 clamp(60px, 7vw, 88px);
+  padding: clamp(46px, 6vw, 86px) 0 clamp(48px, 7vw, 92px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(250px, 330px);
   gap: clamp(36px, 5vw, 72px);
@@ -260,33 +265,33 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
 
   h1 {
     margin: 0 0 24px;
-    font-family: $personal-serif;
-    font-size: clamp(58px, 7vw, 84px);
-    line-height: 0.98;
+    font-family: $personal-sans;
+    font-size: clamp(58px, 8.4vw, 96px);
+    line-height: 0.99;
     letter-spacing: -0.035em;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--personal-ink);
   }
 
-  p:not(.personal-location) {
-    max-width: 650px;
-    margin: 0 0 18px;
+  p {
+    max-width: 49ch;
+    margin: 0 0 16px;
     font-size: 18px;
     line-height: 1.7;
     color: var(--personal-body);
   }
 
   p.personal-lede {
-    max-width: 680px;
-    margin-bottom: 28px;
-    font-size: clamp(23px, 2.25vw, 30px);
+    max-width: 34ch;
+    margin-bottom: 14px;
+    font-size: clamp(22px, 2.1vw, 27px);
     line-height: 1.43;
     color: var(--personal-ink);
   }
 }
 
 .personal-inline-links {
-  margin-top: 30px;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 23px;
@@ -297,20 +302,64 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--personal-green-dark);
+    color: var(--personal-link-hover);
+  }
+
+  .personal-primary-link {
+    padding: 0 18px;
+    border-radius: 24px;
+    background: var(--personal-link);
+    color: var(--personal-paper);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--personal-link-hover);
+      color: var(--personal-paper);
+      text-decoration: none;
+    }
   }
 }
 
 .personal-portrait {
   margin: 0;
 
-  img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
+  .portrait-flip {
     display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    perspective: 900px;
+
+    &:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+
+  .portrait-faces {
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    transition: transform 480ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+
+  img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    border-radius: 14px;
     background: var(--personal-paper-deep);
+    backface-visibility: hidden;
+  }
+
+  .portrait-back,
+  .portrait-flip[aria-pressed="true"] .portrait-faces {
+    transform: rotateY(180deg);
   }
 
   figcaption {
@@ -323,62 +372,170 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
   }
 }
 
-.personal-now {
-  padding: clamp(48px, 6vw, 76px) 0;
-  border-top: 1px solid var(--personal-line);
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 68px);
-  align-items: start;
-
-  h2 {
-    max-width: 650px;
-    margin: 0 0 17px;
-    font-size: clamp(31px, 3.5vw, 46px);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    font-weight: 600;
-    color: var(--personal-ink);
+@media (prefers-reduced-motion: reduce) {
+  .personal-portrait .portrait-back,
+  .personal-portrait .portrait-flip[aria-pressed="true"] .portrait-faces {
+    transform: none;
   }
 
-  p {
-    max-width: 680px;
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.68;
-    color: var(--personal-body);
+  .personal-portrait .portrait-back {
+    opacity: 0;
+    transition: opacity 140ms ease;
   }
 
-  strong {
-    color: var(--personal-ink);
-    font-weight: 600;
+  .personal-portrait .portrait-flip[aria-pressed="true"] .portrait-back {
+    opacity: 1;
   }
 }
 
-.personal-now-figure {
-  grid-column: 2 / -1;
-  width: 100%;
-  margin: -20px 0 0;
+.wave-feature {
+  scroll-margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--wave-paper);
+  color: var(--wave-ink);
+}
 
-  iframe {
+.wave-feature-copy {
+  padding: clamp(30px, 5vw, 66px);
+  padding-right: 0;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 4.2vw, 56px);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--wave-ink);
+  }
+
+  p {
+    max-width: 35ch;
+    margin: 0;
+    color: var(--wave-muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  a,
+  a:hover {
+    color: var(--wave-link);
+  }
+
+  a:focus-visible {
+    outline-color: var(--wave-link);
+  }
+}
+
+.wave-figure {
+  position: relative;
+  aspect-ratio: 45 / 34;
+
+  > img,
+  canvas,
+  .wave-lab-photo {
     display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 640 / 700;
-    border: 0;
-    background: transparent;
+    height: 100%;
+  }
+
+  canvas {
+    visibility: hidden;
+  }
+
+  &.wave-rendered canvas {
+    visibility: visible;
+  }
+
+  .wave-lab-photo {
+    margin: 0;
+    overflow: hidden;
+    background: var(--wave-paper);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+    }
+
+    figcaption {
+      position: absolute;
+      bottom: 18px;
+      left: 12px;
+      padding: 5px 9px;
+      background: var(--wave-paper);
+      color: var(--wave-ink);
+      font-size: 13px;
+    }
+  }
+
+}
+
+@media (any-hover: hover) {
+  .wave-figure .wave-lab-photo {
+    visibility: hidden;
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 360ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 360ms;
+  }
+
+  .wave-feature:hover .wave-lab-photo,
+  .wave-feature:focus-within .wave-lab-photo {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: reduce) {
+  .wave-figure .wave-lab-photo {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 140ms ease, visibility 0s 140ms;
+  }
+
+  .wave-feature:hover .wave-lab-photo,
+  .wave-feature:focus-within .wave-lab-photo {
+    clip-path: none;
+    opacity: 1;
+  }
+}
+
+.personal-origo {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(22px, 6vw, 90px);
+  padding: clamp(32px, 6vw, 76px);
+  margin-bottom: clamp(54px, 7vw, 86px);
+  background: var(--personal-paper-deep);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.5;
   }
 }
 
 .personal-work {
   padding: clamp(54px, 7vw, 86px) 0;
-  border-top: 1px solid var(--personal-line);
 }
 
 .personal-section-heading {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 68px);
-  margin-bottom: 34px;
+  margin-bottom: 28px;
 
   h2 {
     max-width: 720px;
@@ -427,7 +584,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
     color: inherit;
 
     h3 {
-      color: var(--personal-green);
+      color: var(--personal-link);
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.16em;
@@ -476,7 +633,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
 
 .personal-all-work {
   display: inline-block;
-  margin: 25px 0 0 calc(150px + clamp(28px, 5vw, 68px));
+  margin: 25px 0 0;
   font-family: $personal-sans;
   font-size: 13.5px;
   font-weight: 600;
@@ -528,9 +685,9 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
     > span {
       grid-row: 1 / 3;
       padding-top: 2px;
-      font-family: $personal-serif;
+      font-family: $personal-sans;
       font-style: italic;
-      color: var(--personal-rust);
+      color: var(--personal-focus);
     }
 
     strong {
@@ -660,7 +817,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
     line-height: 1;
     font-weight: 600;
     letter-spacing: -0.035em;
-    color: var(--personal-green-dark);
+    color: var(--personal-link-hover);
     font-variant-numeric: lining-nums tabular-nums;
   }
 
@@ -710,7 +867,7 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
       content: "—";
       position: absolute;
       left: 0;
-      color: var(--personal-rust);
+      color: var(--personal-focus);
     }
   }
 }
@@ -731,10 +888,10 @@ $personal-gutter: clamp(22px, 4.5vw, 64px);
     gap: 21px;
 
     > span {
-      font-family: $personal-serif;
+      font-family: $personal-sans;
       font-size: 18px;
       font-style: italic;
-      color: var(--personal-rust);
+      color: var(--personal-focus);
     }
   }
 
@@ -881,14 +1038,13 @@ a.ed-card {
 
   .ed-card-kicker {
     margin-bottom: 10px;
-    font-family: $personal-serif;
+    font-family: $personal-sans;
     font-size: 14px;
     line-height: 1.4;
-    font-style: italic;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--personal-rust);
+    color: var(--personal-focus);
   }
 
   .ed-card-title {
@@ -902,7 +1058,7 @@ a.ed-card {
 
   &:hover .ed-card-title,
   &:focus-visible .ed-card-title {
-    color: var(--personal-green);
+    color: var(--personal-link);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.16em;
@@ -910,7 +1066,7 @@ a.ed-card {
 
   .ed-card-desc {
     max-width: 650px;
-    font-family: $personal-serif;
+    font-family: $personal-sans;
     font-size: 16px;
     line-height: 1.63;
     color: var(--personal-body);
@@ -919,6 +1075,60 @@ a.ed-card {
   .ed-card-more {
     margin-top: 15px;
     font-size: 12.5px;
+  }
+}
+
+a.ed-card .research-field {
+  display: grid;
+  place-items: center;
+  min-height: 250px;
+  padding: 18px;
+  background: var(--personal-paper-deep);
+
+  img {
+    width: auto;
+    height: clamp(200px, 23vw, 290px);
+    max-width: 100%;
+    aspect-ratio: auto;
+    filter: none;
+  }
+}
+
+.aorsa-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(265px, 1fr);
+  gap: clamp(26px, 5vw, 72px);
+  align-items: start;
+
+  .aorsa-references {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 15px;
+  }
+}
+
+.aorsa-field {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--personal-paper-deep);
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+  }
+
+  figcaption {
+    text-align: center;
+    font-size: 14px;
+    color: var(--personal-muted);
   }
 }
 
@@ -941,12 +1151,12 @@ a.ed-card {
 .ed-pub-section,
 .ed-cv-section,
 .ed-detail-section {
-  font-family: $personal-serif;
+  font-family: $personal-sans;
   font-size: 15px;
   letter-spacing: 0;
   font-style: italic;
   font-weight: 400;
-  color: var(--personal-rust);
+  color: var(--personal-focus);
 }
 
 .ed-pub {
@@ -983,7 +1193,7 @@ a.ed-card {
 
     &:hover {
       border-color: transparent;
-      color: var(--personal-green-dark) !important;
+      color: var(--personal-link-hover) !important;
       background: transparent;
     }
   }
@@ -1006,12 +1216,23 @@ a.ed-card {
 
 .ed-article {
   color: var(--personal-body);
+
+  h1,
+  h2,
+  h3 {
+    font-family: $personal-sans;
+    font-weight: 650;
+  }
+
+  > h1 {
+    max-width: 27ch;
+  }
 }
 
 /* Keyboard focus stays visible without adding button-like chrome. */
 .ed a:focus-visible,
 .ed button:focus-visible {
-  outline: 2px solid var(--personal-rust);
+  outline: 2px solid var(--personal-focus);
   outline-offset: 4px;
 }
 
@@ -1027,21 +1248,9 @@ a.ed-card {
     gap: 32px;
   }
 
-  .personal-now {
-    grid-template-columns: 110px minmax(0, 1fr);
-  }
-
-  .personal-section-heading {
-    grid-template-columns: 110px minmax(0, 1fr);
-  }
-
   .personal-project {
     grid-template-columns: 110px minmax(0, 1fr) 150px;
     gap: 24px;
-  }
-
-  .personal-all-work {
-    margin-left: calc(110px + clamp(28px, 5vw, 68px));
   }
 
   .consulting-intro,
@@ -1069,16 +1278,25 @@ a.ed-card {
 }
 
 @media (max-width: 700px) {
-  .personal-now-figure {
-    grid-column: 1;
-    margin-top: 0;
+  .wave-feature,
+  .aorsa-overview,
+  .personal-origo {
+    grid-template-columns: 1fr;
+  }
+
+  .wave-feature-copy {
+    padding: 26px 24px 16px;
+  }
+
+  .wave-figure {
+    aspect-ratio: 5 / 3;
   }
 
   .ed-nav-inner {
-    padding-top: 18px;
-    padding-bottom: 17px;
+    padding-top: 14px;
+    padding-bottom: 7px;
     flex-direction: column;
-    gap: 15px;
+    gap: 4px;
   }
 
   .ed-brand {
@@ -1111,19 +1329,13 @@ a.ed-card {
 
   .personal-intro-copy {
     h1 {
-      font-size: clamp(52px, 16vw, 70px);
+      font-size: clamp(46px, 12vw, 72px);
     }
   }
 
   .personal-portrait {
     width: min(80%, 320px);
     justify-self: start;
-  }
-
-  .personal-now,
-  .personal-section-heading {
-    grid-template-columns: 1fr;
-    gap: 17px;
   }
 
   .personal-project {

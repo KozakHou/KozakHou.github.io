@@ -12,62 +12,60 @@ nav_order: 1
 <div class="personal-home">
   <section class="personal-intro" aria-labelledby="home-title">
     <div class="personal-intro-copy">
-      <h1 id="home-title">Hi, I’m Kozak.</h1>
+      <h1 id="home-title">Computing for<br>fusion.</h1>
       <p class="personal-lede">
-        I work on fusion physics, scientific machine learning, and the awkward gap between a good equation and code that runs fast enough.
+        I’m PoHan (Kozak) Hou, a fusion researcher and co-founder of ORIGO Fusion.
       </p>
       <p>
-        At the <a href="https://www.u-tokyo.ac.jp/en/" target="_blank" rel="noopener">University of Tokyo</a>,
-        I’m researching physics-informed neural operators for two-dimensional lower-hybrid-wave simulations on the TST-2 spherical tokamak.
-      </p>
-      <p>
-        Before Tokyo, I studied computational science in London and space science in Taiwan. I also build production software and help engineering teams decide when a learned surrogate is genuinely useful.
+        At the <a href="https://orchidhare82.sakura.ne.jp/fusion-pro/en/" target="_blank" rel="noopener">University of Tokyo</a>,
+        I study how radio-frequency waves propagate through tokamak plasmas and how to make those simulations faster.
       </p>
       <nav class="personal-inline-links" aria-label="Profile links">
-        <a href="{{ '/projects/' | relative_url }}">Research</a>
-        <a href="{{ '/publications/' | relative_url }}">Publications</a>
-        <a href="{{ '/CV/' | relative_url }}">CV</a>
-        <a href="https://github.com/KozakHou" target="_blank" rel="noopener">GitHub</a>
+        <a class="personal-primary-link" href="{{ '/projects/' | relative_url }}">Explore research</a>
+        <a href="{{ '/CV/' | relative_url }}">View CV</a>
         <a href="mailto:kozak20010716@gmail.com">Email</a>
       </nav>
     </div>
 
     <figure class="personal-portrait">
-      <img src="{{ '/assets/img/selfie.webp' | relative_url }}" width="768" height="1024" fetchpriority="high" decoding="async" alt="Kozak Hou outdoors, with Florence in the background">
-      <figcaption>Florence, Italy, 2025</figcaption>
+      <button class="portrait-flip" data-portrait-flip type="button" aria-label="Alternate portrait" aria-describedby="portrait-caption" aria-pressed="false" disabled>
+        <span class="portrait-faces">
+          <img class="portrait-front" src="{{ '/assets/img/selfie.webp' | relative_url }}" width="768" height="1024" fetchpriority="high" decoding="async" alt="Kozak Hou outdoors, with Florence in the background">
+          <img class="portrait-back" src="{{ '/assets/img/hou-portrait.webp' | relative_url }}" width="768" height="1024" loading="lazy" decoding="async" alt="Kozak Hou in a navy jacket in front of an arched entrance">
+        </span>
+      </button>
+      <figcaption id="portrait-caption">Florence, Italy, 2025</figcaption>
     </figure>
   </section>
 
-  <section class="personal-now" aria-labelledby="now-title">
-    <div class="personal-section-mark">Right now</div>
-    <div>
-      <h2 id="now-title">Making wave simulations fast enough to explore.</h2>
-      <p>
-        My PhD work asks whether a neural operator can preserve the physics of a lower-hybrid-wave solver while cutting the time needed for each run. The current scheme reaches <strong>281.8× faster inference</strong> in a rectangular domain and <strong>25.8×</strong> in TST-2 circular geometry.
-      </p>
-      <a class="personal-text-link" href="{{ '/projects/physics-based-ml-2d-lower-hybrid-wave-tst2/' | relative_url }}">Read the project <span aria-hidden="true">↗</span></a>
+  <section id="rf-power" class="wave-feature" aria-labelledby="wave-title">
+    <div class="wave-feature-copy">
+      <h2 id="wave-title">Where does the RF power go?</h2>
+      <p>Coupling AORSA to a Fokker–Planck solver connects the wave field to the particles it heats.</p>
+      <a class="personal-text-link" href="{{ '/projects/high-frequency-plasma-wave-surrogates/' | relative_url }}">Read about AORSA coupling</a>
     </div>
-    <figure class="personal-now-figure">
-      <iframe src="{{ '/tokamak/embed.html' | relative_url | bust_file_cache }}" title="Interactive cutaway of the TST-2 spherical tokamak stepping through a plasma discharge" loading="lazy"></iframe>
-    </figure>
+    <div class="wave-figure" data-wave-figure>
+      <img src="{{ '/assets/img/rf-wave-still.webp' | relative_url }}" alt="" width="900" height="680" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+      <figure class="wave-lab-photo">
+        <img src="{{ '/assets/img/tokamak-lab.webp' | relative_url }}" alt="Kozak Hou holding a wrench beside the tokamak" width="1280" height="1025" loading="lazy" decoding="async">
+        <figcaption>At the tokamak</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="personal-work" aria-labelledby="work-title">
     <header class="personal-section-heading">
-      <div class="personal-section-mark">Selected work</div>
-      <div>
-        <h2 id="work-title">A few problems I’ve spent real time on.</h2>
-        <p>Research papers, production experiments, and the numerical details in between.</p>
-      </div>
+      <h2 id="work-title">Selected research</h2>
     </header>
 
     <div class="personal-project-list">
       <a class="personal-project" href="{{ '/projects/physics-based-ml-2d-lower-hybrid-wave-tst2/' | relative_url }}">
-        <div class="personal-project-place">Tokyo · now</div>
+        <div class="personal-project-place">London, UK</div>
         <div class="personal-project-copy">
           <h3>Making lower-hybrid-wave simulation fast enough to iterate on</h3>
           <p>A physics-informed neural-operator surrogate for TST-2, with a 498 MB footprint and up to 281.8× faster inference.</p>
-          <span>PhD research · fusion plasma</span>
+          <span>MSc research · fusion plasma</span>
         </div>
         <img src="{{ '/assets/img/TST2.webp' | relative_url }}" width="880" height="660" loading="lazy" decoding="async" alt="TST-2 spherical tokamak">
       </a>
@@ -96,6 +94,14 @@ nav_order: 1
     <a class="personal-all-work" href="{{ '/projects/' | relative_url }}">See all research and projects <span aria-hidden="true">→</span></a>
   </section>
 
+  <section class="personal-origo" aria-labelledby="origo-title">
+    <h2 id="origo-title">ORIGO Fusion</h2>
+    <div>
+      <p>I co-founded ORIGO Fusion to make high-fidelity simulation practical for exploring fusion reactor designs.</p>
+      <a class="personal-text-link" href="https://origofusion.com/">Visit ORIGO Fusion</a>
+    </div>
+  </section>
+
   <section class="personal-coordinates" aria-labelledby="coordinates-title">
     <header>
       <h2 id="coordinates-title">Taiwan → London → Tokyo</h2>
@@ -121,12 +127,5 @@ nav_order: 1
   </section>
 </div>
 
-<script>
-  // The tokamak figure reports its height so the frame fits it exactly.
-  window.addEventListener("message", function (event) {
-    var frame = document.querySelector(".personal-now-figure iframe");
-    if (!frame || event.source !== frame.contentWindow || !event.data || event.data.type !== "tokamak-embed") return;
-    var height = Number(event.data.height);
-    if (height > 200 && height < 2400) frame.style.height = height + "px";
-  });
-</script>
+<script type="module" src="{{ '/assets/js/rf-wave.js' | relative_url | bust_file_cache }}"></script>
+<script type="module" src="{{ '/assets/js/portrait-flip.js' | relative_url | bust_file_cache }}"></script>
