@@ -2,11 +2,7 @@
 .highlight .c {
   color: #999988;
   font-style: italic;
-} /* Comment */
-.highlight .err {
-  color: #a61717;
-  background-color: #e3d2d2;
-} /* Error */
+} /* Comment */ /* Error */
 .highlight .k {
   color: #000000;
   font-weight: bold;
@@ -115,10 +111,7 @@
 } /* Literal.Number.Integer */
 .highlight .mo {
   color: #009999;
-} /* Literal.Number.Oct */ /* Literal.String.Backtick */
-.highlight .sc {
-  color: #d01040;
-} /* Literal.String.Char */
+} /* Literal.Number.Oct */ /* Literal.String.Backtick */ /* Literal.String.Char */
 .highlight .sd {
   color: #d01040;
 } /* Literal.String.Doc */ /* Literal.String.Double */
@@ -130,10 +123,7 @@
 } /* Literal.String.Heredoc */
 .highlight .si {
   color: #d01040;
-} /* Literal.String.Interpol */
-.highlight .sx {
-  color: #d01040;
-} /* Literal.String.Other */
+} /* Literal.String.Interpol */ /* Literal.String.Other */
 .highlight .sr {
   color: #009926;
 } /* Literal.String.Regex */ /* Literal.String.Single */

@@ -5,11 +5,7 @@
 .highlight .c {
   color: #999999;
   font-style: italic;
-} /* Comment */
-.highlight .err {
-  color: #a61717;
-  background-color: #e3d2d2;
-} /* Error */
+} /* Comment */ /* Error */
 .highlight .g {
   color: #d0d0d0;
 } /* Generic */
@@ -114,10 +110,7 @@
 .highlight .nn {
   color: #447fcf;
   text-decoration: underline;
-} /* Name.Namespace */
-.highlight .nx {
-  color: #d0d0d0;
-} /* Name.Other */
+} /* Name.Namespace */ /* Name.Other */
 .highlight .py {
   color: #d0d0d0;
 } /* Name.Property */
@@ -137,10 +130,7 @@
 } /* Literal.Number.Integer */
 .highlight .mo {
   color: #3677a9;
-} /* Literal.Number.Oct */ /* Literal.String.Backtick */
-.highlight .sc {
-  color: #ed9d13;
-} /* Literal.String.Char */
+} /* Literal.Number.Oct */ /* Literal.String.Backtick */ /* Literal.String.Char */
 .highlight .sd {
   color: #ed9d13;
 } /* Literal.String.Doc */ /* Literal.String.Double */
@@ -152,10 +142,7 @@
 } /* Literal.String.Heredoc */
 .highlight .si {
   color: #ed9d13;
-} /* Literal.String.Interpol */
-.highlight .sx {
-  color: #ffa500;
-} /* Literal.String.Other */
+} /* Literal.String.Interpol */ /* Literal.String.Other */
 .highlight .sr {
   color: #ed9d13;
 } /* Literal.String.Regex */ /* Literal.String.Single */

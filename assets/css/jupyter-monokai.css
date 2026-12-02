@@ -434,7 +434,6 @@ h6,
 pre,
 code,
 form,
-legend,
 input,
 button,
 textarea,
@@ -538,13 +537,6 @@ hr {
   color: #ae81ff;
   text-decoration: underline;
   cursor: auto;
-}
-
-mark,
-.mark {
-  background-color: #282828;
-  color: #f8f8f0;
-  padding: 0.15em;
 }
 
 #toc a,
