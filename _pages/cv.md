@@ -16,7 +16,7 @@ nav_order: 7
       <a href="#education" class="active">Education</a>
       <a href="#experience">Experience</a>
       <a href="#honors">Honors &amp; Awards</a>
-      <a href="#honors">Certificates</a>
+      <a href="#certificates">Certificates</a>
       <a href="#research-interests">Research Interests</a>
       <a href="#skills">Skills</a>
       <a class="ed-cv-download" href="{{ '/assets/pdf/CV.pdf' | relative_url }}" target="_blank" rel="noopener">Download PDF →</a>
@@ -133,7 +133,7 @@ nav_order: 7
       <div class="ed-cv-date">2022</div>
       <div class="ed-cv-single">Third Place &amp; Best Technical Award, AI Space Challenge (ASEAN) — AED-ISS</div>
     </div>
-    <div class="ed-cv-row award">
+    <div class="ed-cv-row award" id="certificates">
       <div class="ed-cv-date">2023</div>
       <div class="ed-cv-single">TensorFlow Developer Certificate, Google</div>
     </div>
@@ -168,3 +168,36 @@ nav_order: 7
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.ed-cv-toc a[href^="#"]'));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (!links.length) return;
+    var ticking = false;
+    var lockUntil = 0;
+    function setActive(idx) {
+      links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    }
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function () { setActive(i); lockUntil = Date.now() + 1000; });
+    });
+    function update() {
+      ticking = false;
+      if (Date.now() < lockUntil) return;
+      var offset = window.innerHeight * 0.3;
+      var idx = 0;
+      targets.forEach(function (el, i) {
+        if (el && el.getBoundingClientRect().top <= offset) idx = i;
+      });
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) idx = targets.length - 1;
+      setActive(idx);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
