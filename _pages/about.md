@@ -30,11 +30,11 @@ nav_order: 1
     <figure class="personal-portrait">
       <button class="portrait-flip" data-portrait-flip type="button" aria-label="Alternate portrait" aria-describedby="portrait-caption" aria-pressed="false" disabled>
         <span class="portrait-faces">
-          <img class="portrait-front" src="{{ '/assets/img/hou-portrait.webp' | relative_url }}" width="768" height="1024" fetchpriority="high" decoding="async" alt="Kozak Hou in a navy jacket in front of an arched entrance at the University of Tokyo">
+          <img class="portrait-front" src="{{ '/assets/img/kozak-hou-headshot.webp' | relative_url | bust_file_cache }}" width="1052" height="1452" fetchpriority="high" decoding="async" alt="Headshot of Kozak Hou">
           <img class="portrait-back" src="{{ '/assets/img/selfie.webp' | relative_url }}" width="768" height="1024" loading="lazy" decoding="async" alt="Kozak Hou outdoors, with Florence in the background">
         </span>
       </button>
-      <figcaption id="portrait-caption">UTokyo, Japan, 2026</figcaption>
+      <figcaption id="portrait-caption">Kozak Hou</figcaption>
     </figure>
   </section>
 
@@ -48,10 +48,7 @@ nav_order: 1
       <img src="{{ '/assets/img/rf-wave-still.webp' | relative_url }}" alt="" width="900" height="680" loading="lazy">
       <canvas aria-hidden="true"></canvas>
       <figure class="wave-lab-photo">
-        <picture>
-          <source media="(hover: none) and (pointer: coarse), (max-width: 700px)" srcset="{{ '/assets/img/tokamak-lab-mobile.webp' | relative_url }}" width="768" height="1024">
-          <img src="{{ '/assets/img/tokamak-lab.webp' | relative_url }}" alt="Kozak Hou working beside the tokamak" width="1280" height="1025" loading="lazy" decoding="async">
-        </picture>
+        <img src="{{ '/assets/img/tokamak-lab-mobile.webp' | relative_url }}" alt="Kozak Hou working beside the tokamak" width="768" height="1024" loading="lazy" decoding="async">
         <figcaption>At the tokamak</figcaption>
       </figure>
     </div>
