@@ -30,7 +30,7 @@ nav_order: 1
     <figure class="personal-portrait">
       <button class="portrait-flip" data-portrait-flip type="button" aria-label="Alternate portrait" aria-describedby="portrait-caption" aria-pressed="false" disabled>
         <span class="portrait-faces">
-          <img class="portrait-front" src="{{ '/assets/img/kozak-hou-headshot.webp' | relative_url | bust_file_cache }}" width="1052" height="1452" fetchpriority="high" decoding="async" alt="Headshot of Kozak Hou">
+          <img class="portrait-front" src="{{ '/assets/img/kozak-hou-lab.webp' | relative_url | bust_file_cache }}" width="768" height="1024" fetchpriority="high" decoding="async" alt="Kozak Hou working on equipment in the fusion lab">
           <img class="portrait-back" src="{{ '/assets/img/selfie.webp' | relative_url }}" width="768" height="1024" loading="lazy" decoding="async" alt="Kozak Hou outdoors, with Florence in the background">
         </span>
       </button>
