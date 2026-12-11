@@ -44,9 +44,11 @@ nav_order: 1
       <p>Coupling AORSA to a Fokker–Planck solver connects the wave field to the particles it heats.</p>
       <a class="personal-text-link" href="{{ '/projects/high-frequency-plasma-wave-surrogates/' | relative_url }}">Read about AORSA coupling</a>
     </div>
-    <div class="wave-figure" data-wave-figure>
-      <img src="{{ '/assets/img/rf-wave-still.webp' | relative_url }}" alt="" width="900" height="680" loading="lazy">
-      <canvas aria-hidden="true"></canvas>
+    <div class="wave-figure">
+      <picture class="wave-shot">
+        <source media="(any-hover: hover) and (prefers-reduced-motion: no-preference)" srcset="{{ '/assets/img/shot.gif' | relative_url }}">
+        <img src="{{ '/assets/img/rf-shot-still.webp' | relative_url }}" alt="View inside the tokamak during a plasma shot" width="720" height="406" loading="lazy" decoding="async">
+      </picture>
       <figure class="wave-lab-photo">
         <img src="{{ '/assets/img/tokamak-lab-mobile.webp' | relative_url }}" alt="Kozak Hou working beside the tokamak" width="768" height="1024" loading="lazy" decoding="async">
         <figcaption>At the tokamak</figcaption>
@@ -127,5 +129,4 @@ nav_order: 1
   </section>
 </div>
 
-<script type="module" src="{{ '/assets/js/rf-wave.js' | relative_url | bust_file_cache }}"></script>
 <script type="module" src="{{ '/assets/js/portrait-flip.js' | relative_url | bust_file_cache }}"></script>
