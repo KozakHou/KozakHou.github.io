@@ -46,7 +46,7 @@ nav_order: 1
     </div>
     <div class="wave-figure">
       <picture class="wave-shot">
-        <source media="(any-hover: hover) and (prefers-reduced-motion: no-preference)" srcset="{{ '/assets/img/shot.gif' | relative_url }}">
+        <source media="(prefers-reduced-motion: no-preference)" srcset="{{ '/assets/img/shot.gif' | relative_url }}">
         <img src="{{ '/assets/img/rf-shot-still.webp' | relative_url }}" alt="View inside the tokamak during a plasma shot" width="720" height="406" loading="lazy" decoding="async">
       </picture>
       <figure class="wave-lab-photo">
